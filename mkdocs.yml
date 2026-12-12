@@ -221,6 +221,7 @@ nav:
       - Gateway: operations/gateway.md
       - Gateway cutover: operations/gateway-cutover.md
       - Object storage: operations/object-storage.md
+      - Post-quantum TLS: operations/post-quantum-tls.md
       - Verifying images and charts: operations/verifying-releases.md
       - Configuration reference: operations/config.md
       - Troubleshooting: operations/troubleshooting.md
