@@ -70,7 +70,7 @@
     </url>
     <url>
          <loc>https://secrets-bridge.io/latest/operations/config/</loc>
-         <lastmod>2026-11-13</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://secrets-bridge.io/latest/operations/cross-team-requests/</loc>
@@ -103,6 +103,10 @@
     <url>
          <loc>https://secrets-bridge.io/latest/operations/policy-templates/</loc>
          <lastmod>2026-11-14</lastmod>
+    </url>
+    <url>
+         <loc>https://secrets-bridge.io/latest/operations/post-quantum-tls/</loc>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://secrets-bridge.io/latest/operations/project-environments/</loc>
@@ -142,7 +146,7 @@
     </url>
     <url>
          <loc>https://secrets-bridge.io/latest/overview/product-status/</loc>
-         <lastmod>2026-11-13</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://secrets-bridge.io/latest/overview/teams-and-section-heads/</loc>

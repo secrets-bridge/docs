@@ -59,6 +59,7 @@ The dev-only switches the api also reads are listed under
 |---|---|---|---|
 | `SB_CP_ENDPOINT` | **yes** |  | `https://api.example.com` |
 | `SB_INSECURE_TRANSPORT` | no | `false` | Dev only: allows `http://` to the control plane. See [Insecure switches](#insecure-switches-dev-only) |
+| `SB_REQUIRE_PQ_TLS` | no | `false` | Only TLS 1.3 with the `X25519MLKEM768` post-quantum key exchange to the control plane. Refused with `SB_INSECURE_TRANSPORT`. See [Post-quantum TLS](post-quantum-tls.md) |
 | `SB_CP_CA_FILE` | no |  | Pin a private CA (replaces system roots) |
 | `SB_CP_TLS_SERVER_NAME` | no |  | SNI override for private DNS |
 | `SB_AGENT_CREDENTIALS_DIR` | no | `/etc/secrets-bridge/agent` | Read-only directory with the files `agent_id`, `agent_secret` and `private_key` (base64 of the 32-byte X25519 key), written from `secrets-bridge-agent enroll` output. Every file is required; a file with group write or any bit for others (`mode & 0o037 != 0`) refuses the start. The agent never writes here. See [Agent onboarding](agent-onboarding.md) |
@@ -169,6 +170,7 @@ source for this table.
 |---|---|---|---|
 | `SB_CP_ENDPOINT` | **yes** |  | `https://cp.example.com`. `https://` only, unless `SB_INSECURE_TRANSPORT=true`. No userinfo |
 | `SB_INSECURE_TRANSPORT` | no | `false` | Dev only: allows `http://` to the control plane and to every Argo CD `base_url`. See [Insecure switches](#insecure-switches-dev-only) |
+| `SB_REQUIRE_PQ_TLS` | no | `false` | Only TLS 1.3 with the `X25519MLKEM768` post-quantum key exchange to the control plane (not to Argo CD). Refused with `SB_INSECURE_TRANSPORT`. See [Post-quantum TLS](post-quantum-tls.md) |
 | `SB_CP_CA_FILE` | no |  | PEM bundle that replaces the system roots for the control plane |
 | `SB_CP_TLS_SERVER_NAME` | no |  | TLS server name override |
 | `SB_GATEWAY_IDENTITY_FILE` | no | `/etc/secrets-bridge/gateway/identity.json` | `{"gateway_id": "...", "gateway_secret": "..."}` from enrollment. Mode `0400`, `0600` or `0440` (what a Secret volume with `fsGroup` produces). Any bit for other users, or group write, is refused at boot |

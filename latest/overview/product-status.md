@@ -50,6 +50,16 @@ release / demo candidate. "PASS" means verified end-to-end, not merely merged.
 
 Being built now; not yet live or certified. Do not depend on these yet.
 
+- **Post-quantum TLS to the control plane**
+  ([skills#125](https://github.com/secrets-bridge/skills/issues/125), phase 1):
+  agents and Gateways prefer the `X25519MLKEM768` hybrid key exchange, can
+  require it with `SB_REQUIRE_PQ_TLS=true`, and report the negotiated TLS
+  version and group. The console shows Post-quantum or Classical per agent
+  and Gateway replica, and a downgrade is audited. Merged, not yet QA'd. See
+  [Post-quantum TLS](../operations/post-quantum-tls.md). The sealed envelopes
+  between the control plane and the agent still use X25519; a hybrid version
+  is a later phase.
+
 - **Stateless agent with a customer-owned key** (first-release requirement,
   [skills#116](https://github.com/secrets-bridge/skills/issues/116)): an
   operator runs `secrets-bridge-agent enroll` inside their boundary, which

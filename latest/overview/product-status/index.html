@@ -121,7 +121,7 @@
 
   
   
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Product status","description":"What Secrets Bridge actually does today: implemented and QA-certified features, what's in progress, and what's on the roadmap. No overclaiming.","url":"https://secrets-bridge.io/latest/overview/product-status/","mainEntityOfPage":"https://secrets-bridge.io/latest/overview/product-status/","image":"https://secrets-bridge.io/latest/assets/og-banner.png","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://secrets-bridge.io/#website","name":"Secrets Bridge","url":"https://secrets-bridge.io/"},"author":{"@type":"Organization","name":"Secrets Bridge contributors","url":"https://github.com/secrets-bridge"},"publisher":{"@type":"Organization","@id":"https://secrets-bridge.io/#organization","name":"Secrets Bridge","url":"https://secrets-bridge.io/","logo":{"@type":"ImageObject","url":"https://secrets-bridge.io/latest/assets/apple-touch-icon.png","width":180,"height":180},"sameAs":["https://github.com/secrets-bridge"]},"dateModified":"2026-11-13T16:55:28+03:00"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Secrets Bridge","item":"https://secrets-bridge.io/latest/"},{"@type":"ListItem","position":2,"name":"Overview","item":"https://secrets-bridge.io/latest/overview/"},{"@type":"ListItem","position":3,"name":"Product status","item":"https://secrets-bridge.io/latest/overview/product-status/"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Product status","description":"What Secrets Bridge actually does today: implemented and QA-certified features, what's in progress, and what's on the roadmap. No overclaiming.","url":"https://secrets-bridge.io/latest/overview/product-status/","mainEntityOfPage":"https://secrets-bridge.io/latest/overview/product-status/","image":"https://secrets-bridge.io/latest/assets/og-banner.png","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://secrets-bridge.io/#website","name":"Secrets Bridge","url":"https://secrets-bridge.io/"},"author":{"@type":"Organization","name":"Secrets Bridge contributors","url":"https://github.com/secrets-bridge"},"publisher":{"@type":"Organization","@id":"https://secrets-bridge.io/#organization","name":"Secrets Bridge","url":"https://secrets-bridge.io/","logo":{"@type":"ImageObject","url":"https://secrets-bridge.io/latest/assets/apple-touch-icon.png","width":180,"height":180},"sameAs":["https://github.com/secrets-bridge"]},"dateModified":"2026-12-12T11:29:22+03:00"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Secrets Bridge","item":"https://secrets-bridge.io/latest/"},{"@type":"ListItem","position":2,"name":"Overview","item":"https://secrets-bridge.io/latest/overview/"},{"@type":"ListItem","position":3,"name":"Product status","item":"https://secrets-bridge.io/latest/overview/product-status/"}]}]}</script>
   
 
   </head>
@@ -1406,6 +1406,8 @@
       
         
       
+        
+      
     
     
     
@@ -1841,6 +1843,34 @@
     
   
     Object storage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/post-quantum-tls/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Post-quantum TLS
   
 
     
@@ -2415,7 +2445,19 @@ release / demo candidate. "PASS" means verified end-to-end, not merely merged.</
 <h2 id="in-progress">In progress<a class="headerlink" href="#in-progress" title="Permanent link">&para;</a></h2>
 <p>Being built now; not yet live or certified. Do not depend on these yet.</p>
 <ul>
-<li><strong>Stateless agent with a customer-owned key</strong> (first-release requirement,
+<li>
+<p><strong>Post-quantum TLS to the control plane</strong>
+  (<a href="https://github.com/secrets-bridge/skills/issues/125">skills#125</a>, phase 1):
+  agents and Gateways prefer the <code>X25519MLKEM768</code> hybrid key exchange, can
+  require it with <code>SB_REQUIRE_PQ_TLS=true</code>, and report the negotiated TLS
+  version and group. The console shows Post-quantum or Classical per agent
+  and Gateway replica, and a downgrade is audited. Merged, not yet QA'd. See
+  <a href="../../operations/post-quantum-tls/">Post-quantum TLS</a>. The sealed envelopes
+  between the control plane and the agent still use X25519; a hybrid version
+  is a later phase.</p>
+</li>
+<li>
+<p><strong>Stateless agent with a customer-owned key</strong> (first-release requirement,
   <a href="https://github.com/secrets-bridge/skills/issues/116">skills#116</a>): an
   operator runs <code>secrets-bridge-agent enroll</code> inside their boundary, which
   generates the X25519 wire-encryption key locally, proves possession
@@ -2428,7 +2470,8 @@ release / demo candidate. "PASS" means verified end-to-end, not merely merged.</
   key rotates through an audited flow with a fresh second factor. The PVC and
   enrollment at pod start are removed with no compatibility mode. Being built
   across the api, agent, console and chart; not merged, not through QA. See
-  <a href="../../operations/agent-onboarding/">Agent onboarding</a>.</li>
+  <a href="../../operations/agent-onboarding/">Agent onboarding</a>.</p>
+</li>
 <li><strong>Richer agent fleet dashboard (UI)</strong>: the agent management API exists; the
   full fleet UI view is next.</li>
 <li><strong>Object storage for media</strong>: project and team logos move from Postgres to
