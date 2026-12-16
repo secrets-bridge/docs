@@ -57,7 +57,7 @@ Every page below is also available as Markdown at the linked URL, and https://se
 
 - [Reference](https://secrets-bridge.io/latest/reference/index.md): Reference pages for Secrets Bridge: every HTTP API endpoint, the supported secret providers, the KMS backends and the RBAC permission catalog.
 - [HTTP API endpoints](https://secrets-bridge.io/latest/reference/api-endpoints.md): Every HTTP endpoint the Secrets Bridge api exposes and its auth gate: sign-in, agents, Gateways, access requests, reveal sessions, audit and policy rules.
-- [Providers supported](https://secrets-bridge.io/latest/reference/providers.md): Secret providers the Secrets Bridge agent supports: HashiCorp Vault KV v2 and AWS Secrets Manager, with auth and config. Azure and GCP are on the roadmap.
+- [Providers supported](https://secrets-bridge.io/latest/reference/providers.md): Secret providers the Secrets Bridge agent supports: Vault KV v2 and AWS Secrets Manager, with GCP, Azure and Kubernetes wired but not yet certified.
 - [KMS backends](https://secrets-bridge.io/latest/reference/kms-backends.md): The KMS backends Secrets Bridge uses for envelope encryption: local for dev only, HashiCorp Vault Transit and AWS KMS for production, setup and rotation.
 - [Permissions catalog](https://secrets-bridge.io/latest/reference/permissions.md): The Secrets Bridge RBAC permission catalog: the seed roles, every permission string checked by auth.Require, scoped grants and how to add a permission.
 
