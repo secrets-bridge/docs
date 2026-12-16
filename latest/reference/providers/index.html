@@ -7,7 +7,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Secret providers the Secrets Bridge agent supports: HashiCorp Vault KV v2 and AWS Secrets Manager, with auth and config. Azure and GCP are on the roadmap.">
+        <meta name="description" content="Secret providers the Secrets Bridge agent supports: Vault KV v2 and AWS Secrets Manager, with GCP, Azure and Kubernetes wired but not yet certified.">
       
       
         <meta name="author" content="Secrets Bridge contributors">
@@ -90,7 +90,7 @@
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Secrets Bridge" />
   <meta property="og:title" content="Providers supported" />
-  <meta property="og:description" content="Secret providers the Secrets Bridge agent supports: HashiCorp Vault KV v2 and AWS Secrets Manager, with auth and config. Azure and GCP are on the roadmap." />
+  <meta property="og:description" content="Secret providers the Secrets Bridge agent supports: Vault KV v2 and AWS Secrets Manager, with GCP, Azure and Kubernetes wired but not yet certified." />
   <meta property="og:url" content="https://secrets-bridge.io/latest/reference/providers/" />
   <meta property="og:image" content="https://secrets-bridge.io/latest/assets/og-banner.png" />
   <meta property="og:image:width" content="1200" />
@@ -101,7 +101,7 @@
   
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Providers supported" />
-  <meta name="twitter:description" content="Secret providers the Secrets Bridge agent supports: HashiCorp Vault KV v2 and AWS Secrets Manager, with auth and config. Azure and GCP are on the roadmap." />
+  <meta name="twitter:description" content="Secret providers the Secrets Bridge agent supports: Vault KV v2 and AWS Secrets Manager, with GCP, Azure and Kubernetes wired but not yet certified." />
   <meta name="twitter:image" content="https://secrets-bridge.io/latest/assets/og-banner.png" />
   <meta name="twitter:image:alt" content="Secrets Bridge: Access control for the secrets you already keep." />
   
@@ -121,7 +121,7 @@
 
   
   
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Providers supported","description":"Secret providers the Secrets Bridge agent supports: HashiCorp Vault KV v2 and AWS Secrets Manager, with auth and config. Azure and GCP are on the roadmap.","url":"https://secrets-bridge.io/latest/reference/providers/","mainEntityOfPage":"https://secrets-bridge.io/latest/reference/providers/","image":"https://secrets-bridge.io/latest/assets/og-banner.png","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://secrets-bridge.io/#website","name":"Secrets Bridge","url":"https://secrets-bridge.io/"},"author":{"@type":"Organization","name":"Secrets Bridge contributors","url":"https://github.com/secrets-bridge"},"publisher":{"@type":"Organization","@id":"https://secrets-bridge.io/#organization","name":"Secrets Bridge","url":"https://secrets-bridge.io/","logo":{"@type":"ImageObject","url":"https://secrets-bridge.io/latest/assets/apple-touch-icon.png","width":180,"height":180},"sameAs":["https://github.com/secrets-bridge"]},"dateModified":"2026-12-16T20:29:40+03:00"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Secrets Bridge","item":"https://secrets-bridge.io/latest/"},{"@type":"ListItem","position":2,"name":"Reference","item":"https://secrets-bridge.io/latest/reference/"},{"@type":"ListItem","position":3,"name":"Providers supported","item":"https://secrets-bridge.io/latest/reference/providers/"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Providers supported","description":"Secret providers the Secrets Bridge agent supports: Vault KV v2 and AWS Secrets Manager, with GCP, Azure and Kubernetes wired but not yet certified.","url":"https://secrets-bridge.io/latest/reference/providers/","mainEntityOfPage":"https://secrets-bridge.io/latest/reference/providers/","image":"https://secrets-bridge.io/latest/assets/og-banner.png","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://secrets-bridge.io/#website","name":"Secrets Bridge","url":"https://secrets-bridge.io/"},"author":{"@type":"Organization","name":"Secrets Bridge contributors","url":"https://github.com/secrets-bridge"},"publisher":{"@type":"Organization","@id":"https://secrets-bridge.io/#organization","name":"Secrets Bridge","url":"https://secrets-bridge.io/","logo":{"@type":"ImageObject","url":"https://secrets-bridge.io/latest/assets/apple-touch-icon.png","width":180,"height":180},"sameAs":["https://github.com/secrets-bridge"]},"dateModified":"2026-12-16T22:39:11+03:00"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Secrets Bridge","item":"https://secrets-bridge.io/latest/"},{"@type":"ListItem","position":2,"name":"Reference","item":"https://secrets-bridge.io/latest/reference/"},{"@type":"ListItem","position":3,"name":"Providers supported","item":"https://secrets-bridge.io/latest/reference/providers/"}]}]}</script>
   
 
   </head>
@@ -2106,6 +2106,145 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#gcp-secret-manager" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GCP Secret Manager
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="GCP Secret Manager">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#authentication_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Authentication
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configuration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#two-things-to-know-before-enabling-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Two things to know before enabling it
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kubernetes-secrets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kubernetes Secrets
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Kubernetes Secrets">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#authentication_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Authentication
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#configuration_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configuration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rbac" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RBAC
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#azure-key-vault" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Azure Key Vault
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Azure Key Vault">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#authentication_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Authentication
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#configuration_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configuration
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#what-supported-actually-means" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2337,6 +2476,145 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#gcp-secret-manager" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GCP Secret Manager
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="GCP Secret Manager">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#authentication_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Authentication
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configuration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#two-things-to-know-before-enabling-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Two things to know before enabling it
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kubernetes-secrets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kubernetes Secrets
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Kubernetes Secrets">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#authentication_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Authentication
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#configuration_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configuration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rbac" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RBAC
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#azure-key-vault" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Azure Key Vault
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Azure Key Vault">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#authentication_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Authentication
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#configuration_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configuration
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#what-supported-actually-means" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2420,24 +2698,28 @@ interface.</p>
 </tr>
 <tr>
 <td><code>gcp-sm</code></td>
-<td>placeholder</td>
-<td>-</td>
-<td>-</td>
-</tr>
-<tr>
-<td><code>azure-kv</code></td>
-<td>placeholder</td>
-<td>-</td>
-<td>-</td>
+<td>wired, not certified</td>
+<td>Application Default Credentials (GKE Workload Identity / GCE metadata / <code>GOOGLE_APPLICATION_CREDENTIALS</code>)</td>
+<td><code>project</code> (required), <code>location</code>, <code>endpoint</code>, <code>replication</code>, <code>replicaLocations</code>, <code>labelAllowlist</code>, <code>annotations</code>, <code>labelFilter</code></td>
 </tr>
 <tr>
 <td><code>kubernetes</code></td>
-<td>placeholder</td>
-<td>-</td>
-<td>-</td>
+<td>wired, not certified</td>
+<td>In-cluster only, from the pod's projected ServiceAccount token</td>
+<td><code>namespace</code> or <code>namespaceAllowlist</code> (one required), <code>valueKey</code>, <code>fieldManager</code>, <code>annotationAllowlist</code>, <code>timeoutSeconds</code></td>
+</tr>
+<tr>
+<td><code>azure-kv</code></td>
+<td>wired, not certified</td>
+<td>Workload identity (AKS), managed identity, or the <code>AZURE_*</code> environment variables</td>
+<td><code>vaultURL</code> (required, https), <code>authMethod</code>, <code>clientID</code>, <code>tenantID</code>, <code>labelAllowlist</code>, <code>includeManaged</code>, <code>allowBinary</code>, <code>tagFilter</code></td>
 </tr>
 </tbody>
 </table>
+<p>"Wired, not certified" means the connector and the agent resolver both exist
+and the chart can configure them, but no live round-trip against a real
+instance has been run. See <a href="#what-supported-actually-means">What "supported" actually
+means</a> for why that distinction is kept.</p>
 <h2 id="hashicorp-vault">HashiCorp Vault<a class="headerlink" href="#hashicorp-vault" title="Permanent link">&para;</a></h2>
 <p><strong>KV v2 only.</strong> Path layout depends on the <code>kvMount</code> config (default
 <code>kv</code>). The agent pins its mount from <code>SB_VAULT_KV_MOUNT</code> and refuses a
@@ -2551,6 +2833,219 @@ later writes keep it that way:</p>
 </span></code></pre></div>
 <p>The value itself does not change. External Secrets Operator reads both fields,
 so it is unaffected either way.</p>
+<h2 id="gcp-secret-manager">GCP Secret Manager<a class="headerlink" href="#gcp-secret-manager" title="Permanent link">&para;</a></h2>
+<p>Reads and writes secret versions in one Google Cloud project. The agent
+pins the project from <code>SB_GCP_PROJECT</code> rather than taking it from a job,
+so a job can never choose which project it reads from.</p>
+<h3 id="authentication_2">Authentication<a class="headerlink" href="#authentication_2" title="Permanent link">&para;</a></h3>
+<p>Application Default Credentials, with no credential setting of our own.
+On GKE that means Workload Identity, wired through an annotation on the
+agent's ServiceAccount:</p>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nt">serviceAccount</span><span class="p">:</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span><span class="nt">annotations</span><span class="p">:</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">    </span><span class="nt">iam.gke.io/gcp-service-account</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">secrets-bridge-agent@my-project.iam.gserviceaccount.com</span>
+</span></code></pre></div>
+<p>On GCE the metadata server supplies them, and in local development
+<code>GOOGLE_APPLICATION_CREDENTIALS</code> points at a key file.</p>
+<h3 id="configuration">Configuration<a class="headerlink" href="#configuration" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Env</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SB_GCP_PROJECT</code></td>
+<td>Required. The project that holds the secrets.</td>
+</tr>
+<tr>
+<td><code>SB_GCP_LOCATION</code></td>
+<td>Set for a regional instance. The connector derives the regional endpoint from it.</td>
+</tr>
+<tr>
+<td><code>SB_GCP_ENDPOINT</code></td>
+<td>API endpoint override. Leave empty unless you have a Private Service Connect endpoint.</td>
+</tr>
+<tr>
+<td><code>SB_GCP_REPLICATION</code></td>
+<td><code>automatic</code> (default) or <code>user-managed</code>, for secrets the agent creates.</td>
+</tr>
+<tr>
+<td><code>SB_GCP_REPLICA_LOCATIONS</code></td>
+<td>Comma-separated. Required with <code>user-managed</code>.</td>
+</tr>
+<tr>
+<td><code>SB_GCP_LABEL_ALLOWLIST</code></td>
+<td>Comma-separated label keys allowed into discovery output. Empty exposes every label.</td>
+</tr>
+<tr>
+<td><code>SB_GCP_ANNOTATIONS</code></td>
+<td><code>true</code> folds annotations into discovery labels. Off by default.</td>
+</tr>
+<tr>
+<td><code>SB_GCP_LABEL_FILTER</code></td>
+<td>JSON object. Every label listed has to be present, with the same value, for a secret to survive discovery.</td>
+</tr>
+</tbody>
+</table>
+<p><code>SB_GCP_LABEL_FILTER</code> is the gcp-sm counterpart of <code>SB_AWS_TAG_FILTER</code>
+and does the same job. Pair it with an IAM condition on the same label,
+so the IAM condition gates the value fetch and the filter gates
+enumeration.</p>
+<p>A job payload may carry <code>labelFilter</code> and nothing else. It is ANDed with
+<code>SB_GCP_LABEL_FILTER</code>, so a job can add a constraint and never drop or
+change one.</p>
+<h3 id="two-things-to-know-before-enabling-it">Two things to know before enabling it<a class="headerlink" href="#two-things-to-know-before-enabling-it" title="Permanent link">&para;</a></h3>
+<p><code>endpoint</code> is pinned to the agent and refused in a job payload.
+Application Default Credentials mint a cloud-platform-scoped token and
+the transport attaches it to every call whatever the host, so an
+endpoint a requester chose would send the agent's Google credential to
+that host, where it is replayable against the real API.</p>
+<p><code>SB_GCP_ANNOTATIONS=true</code> changes what <code>labelFilter</code> means. The
+connector matches the filter against the same map it folds annotations
+into, so an annotation can satisfy a label-scoped boundary. Leave
+annotations off when <code>labelFilter</code> is your tenant boundary.</p>
+<h2 id="kubernetes-secrets">Kubernetes Secrets<a class="headerlink" href="#kubernetes-secrets" title="Permanent link">&para;</a></h2>
+<p>Reads and writes Secrets in the cluster the agent runs in. There is no
+address and no credential setting: the connector authenticates
+in-cluster only and refuses any configuration key that could name
+another API server or carry a credential to it.</p>
+<h3 id="authentication_3">Authentication<a class="headerlink" href="#authentication_3" title="Permanent link">&para;</a></h3>
+<p>The pod's projected ServiceAccount token, read from
+<code>/var/run/secrets/kubernetes.io/serviceaccount</code>. The agent chart mounts
+it automatically when this provider is enabled.</p>
+<h3 id="configuration_1">Configuration<a class="headerlink" href="#configuration_1" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Env</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SB_KUBERNETES_NAMESPACE</code></td>
+<td>The namespace for refs that carry no scope of their own.</td>
+</tr>
+<tr>
+<td><code>SB_KUBERNETES_NAMESPACE_ALLOWLIST</code></td>
+<td>Comma-separated. The namespaces any call may reach.</td>
+</tr>
+<tr>
+<td><code>SB_KUBERNETES_VALUE_KEY</code></td>
+<td>The data key a single-value secret is read from and written to.</td>
+</tr>
+<tr>
+<td><code>SB_KUBERNETES_FIELD_MANAGER</code></td>
+<td>Recorded on writes, so <code>kubectl get secret -o yaml</code> shows which component last set a field.</td>
+</tr>
+<tr>
+<td><code>SB_KUBERNETES_ANNOTATION_ALLOWLIST</code></td>
+<td>Comma-separated annotation keys allowed into discovery labels. Empty promotes none.</td>
+</tr>
+<tr>
+<td><code>SB_KUBERNETES_TIMEOUT_SECONDS</code></td>
+<td>Per-request timeout.</td>
+</tr>
+</tbody>
+</table>
+<p>Set <code>SB_KUBERNETES_NAMESPACE</code>, the allowlist, or both. One is required:
+an empty namespace would list Secrets across the whole cluster, and the
+connector refuses to start that way.</p>
+<p>A job payload carries nothing for this provider. There is no narrowing
+key to offer, because a ref's scope already names the namespace and the
+connector checks it against the allowlist on every call.</p>
+<h3 id="rbac">RBAC<a class="headerlink" href="#rbac" title="Permanent link">&para;</a></h3>
+<p>The agent's ServiceAccount needs <code>get</code>, <code>list</code>, <code>create</code> and <code>patch</code> on
+<code>secrets</code> in each namespace it may reach. The agent chart creates a Role
+and RoleBinding per namespace by default
+(<code>providers.kubernetes.rbac.create</code>), namespaced rather than a
+ClusterRole, so the agent cannot reach a Secret in a namespace the
+allowlist does not name whatever a job asks for.</p>
+<p><code>get</code> on <code>secrets</code> returns the values. That is what this provider is
+for, and the agent is the only component allowed to touch values, but it
+is a real grant: keep the allowlist as small as the work needs. The
+<a href="../../components/gateway/">Gateway</a> is forbidden the same verb for the
+same reason, because it has no business reading values at all.</p>
+<h2 id="azure-key-vault">Azure Key Vault<a class="headerlink" href="#azure-key-vault" title="Permanent link">&para;</a></h2>
+<p>Reads and writes secrets in one Key Vault. One client is pinned to one
+vault, so <code>SB_AZURE_VAULT_URL</code> is the scope boundary rather than just an
+address, and a job can never set it.</p>
+<h3 id="authentication_4">Authentication<a class="headerlink" href="#authentication_4" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>workload-identity</code> (default)</td>
+<td>AKS with the workload-identity webhook, which sets <code>AZURE_CLIENT_ID</code>, <code>AZURE_TENANT_ID</code> and <code>AZURE_FEDERATED_TOKEN_FILE</code> for the pod</td>
+</tr>
+<tr>
+<td><code>managed-identity</code></td>
+<td>A system- or user-assigned managed identity. Set <code>SB_AZURE_CLIENT_ID</code> for a user-assigned one</td>
+</tr>
+<tr>
+<td><code>environment</code></td>
+<td>The <code>AZURE_*</code> variables the SDK reads</td>
+</tr>
+<tr>
+<td><code>default</code></td>
+<td>The SDK's own chain, for local development</td>
+</tr>
+</tbody>
+</table>
+<p>There is no <code>SB_AZURE_TOKEN_FILE_PATH</code>. The connector accepts a
+<code>tokenFilePath</code>, but on AKS the webhook sets
+<code>AZURE_FEDERATED_TOKEN_FILE</code> and the SDK reads it, and the path has
+changed before, so the agent does not offer a second way to set it.</p>
+<h3 id="configuration_2">Configuration<a class="headerlink" href="#configuration_2" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Env</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SB_AZURE_VAULT_URL</code></td>
+<td>Required, <code>https</code> only. For example <code>https://example-vault.vault.azure.net/</code>.</td>
+</tr>
+<tr>
+<td><code>SB_AZURE_AUTH_METHOD</code></td>
+<td>One of the four above. Defaults to <code>workload-identity</code>.</td>
+</tr>
+<tr>
+<td><code>SB_AZURE_CLIENT_ID</code> / <code>SB_AZURE_TENANT_ID</code></td>
+<td>Override what the webhook or environment supplies.</td>
+</tr>
+<tr>
+<td><code>SB_AZURE_LABEL_ALLOWLIST</code></td>
+<td>Comma-separated tag keys allowed into discovery output. Empty exposes every tag.</td>
+</tr>
+<tr>
+<td><code>SB_AZURE_INCLUDE_MANAGED</code></td>
+<td><code>true</code> includes certificate-backed secrets in discovery. Off by default: Key Vault manages those, not an operator.</td>
+</tr>
+<tr>
+<td><code>SB_AZURE_ALLOW_BINARY</code></td>
+<td><code>true</code> lets a write base64-wrap a non-UTF-8 value instead of refusing it, declaring the wrap in the content type. Off by default, because every other reader of the vault then sees base64 text rather than the bytes.</td>
+</tr>
+<tr>
+<td><code>SB_AZURE_TAG_FILTER</code></td>
+<td>JSON object. Every tag listed has to be present, with the same value, for a secret to survive discovery.</td>
+</tr>
+</tbody>
+</table>
+<p>A job payload may carry <code>tagFilter</code> and nothing else, ANDed with
+<code>SB_AZURE_TAG_FILTER</code>. <code>includeManaged</code> and <code>allowBinary</code> both change
+what the agent is willing to do, so both are refused in a payload.</p>
 <h2 id="what-supported-actually-means">What "supported" actually means<a class="headerlink" href="#what-supported-actually-means" title="Permanent link">&para;</a></h2>
 <p>A provider ships when <strong>three things</strong> are true:</p>
 <ol>
@@ -2560,9 +3055,54 @@ so it is unaffected either way.</p>
    LocalStack), verified plaintext round-trip end-to-end, canary
    scan returns zero matches</li>
 </ol>
-<p>GCP SM, Azure Key Vault, and Kubernetes Secret are at step (1)
-partially: the metadata interface stubs are written; the
-resolver + e2e land per design partner request.</p>
+<p>Where each provider stands:</p>
+<table>
+<thead>
+<tr>
+<th>Provider</th>
+<th>(1) connector</th>
+<th>(2) resolver</th>
+<th>(3) live e2e</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>vault</code></td>
+<td>yes</td>
+<td>yes</td>
+<td>yes, against a Vault dev instance</td>
+</tr>
+<tr>
+<td><code>aws-sm</code></td>
+<td>yes</td>
+<td>yes</td>
+<td>yes, against LocalStack</td>
+</tr>
+<tr>
+<td><code>gcp-sm</code></td>
+<td>yes</td>
+<td>yes</td>
+<td>no</td>
+</tr>
+<tr>
+<td><code>kubernetes</code></td>
+<td>yes</td>
+<td>yes</td>
+<td>no</td>
+</tr>
+<tr>
+<td><code>azure-kv</code></td>
+<td>yes</td>
+<td>yes</td>
+<td>no</td>
+</tr>
+</tbody>
+</table>
+<p><code>gcp-sm</code>, <code>kubernetes</code> and <code>azure-kv</code> are all at step (2). They are
+usable and the chart configures them, but until someone runs step (3)
+against a real project, cluster or vault, treat them as untested rather
+than supported. The e2e needs credentials for a real instance, which is
+why it waits on a design partner rather than on code.</p>
 <h2 id="adding-a-new-provider">Adding a new provider<a class="headerlink" href="#adding-a-new-provider" title="Permanent link">&para;</a></h2>
 <p>The pattern is established. The next provider lands as:</p>
 <ol>
