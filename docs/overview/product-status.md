@@ -196,6 +196,11 @@ Being built now; not yet live or certified. Do not depend on these yet.
 - Agent connection-scoped job claim
 - Richer agent fleet dashboard
 
+## Licensing
+
+Every repository is licensed under the Apache License 2.0. Each one carries
+its own `LICENSE` file.
+
 ## Security model at a glance
 
 ```mermaid
