@@ -1,5 +1,5 @@
 ---
-description: "Secret providers the Secrets Bridge agent supports: Vault KV v2 and AWS Secrets Manager, with GCP Secret Manager and Kubernetes Secrets wired but not yet certified."
+description: "Secret providers the Secrets Bridge agent supports: Vault KV v2 and AWS Secrets Manager, with GCP, Azure and Kubernetes wired but not yet certified."
 ---
 
 # Providers supported
@@ -15,7 +15,7 @@ interface.
 | `aws-sm` | ✅ ships | Standard AWS SDK chain (IRSA / instance role / `AWS_*` env / shared profile) | `region` (required), `roleArn` (cross-account), `endpoint` (LocalStack) |
 | `gcp-sm` | wired, not certified | Application Default Credentials (GKE Workload Identity / GCE metadata / `GOOGLE_APPLICATION_CREDENTIALS`) | `project` (required), `location`, `endpoint`, `replication`, `replicaLocations`, `labelAllowlist`, `annotations`, `labelFilter` |
 | `kubernetes` | wired, not certified | In-cluster only, from the pod's projected ServiceAccount token | `namespace` or `namespaceAllowlist` (one required), `valueKey`, `fieldManager`, `annotationAllowlist`, `timeoutSeconds` |
-| `azure-kv` | placeholder | - | - |
+| `azure-kv` | wired, not certified | Workload identity (AKS), managed identity, or the `AZURE_*` environment variables | `vaultURL` (required, https), `authMethod`, `clientID`, `tenantID`, `labelAllowlist`, `includeManaged`, `allowBinary`, `tagFilter` |
 
 "Wired, not certified" means the connector and the agent resolver both exist
 and the chart can configure them, but no live round-trip against a real
@@ -228,6 +228,42 @@ is a real grant: keep the allowlist as small as the work needs. The
 [Gateway](../components/gateway.md) is forbidden the same verb for the
 same reason, because it has no business reading values at all.
 
+## Azure Key Vault
+
+Reads and writes secrets in one Key Vault. One client is pinned to one
+vault, so `SB_AZURE_VAULT_URL` is the scope boundary rather than just an
+address, and a job can never set it.
+
+### Authentication
+
+| Method | When |
+|---|---|
+| `workload-identity` (default) | AKS with the workload-identity webhook, which sets `AZURE_CLIENT_ID`, `AZURE_TENANT_ID` and `AZURE_FEDERATED_TOKEN_FILE` for the pod |
+| `managed-identity` | A system- or user-assigned managed identity. Set `SB_AZURE_CLIENT_ID` for a user-assigned one |
+| `environment` | The `AZURE_*` variables the SDK reads |
+| `default` | The SDK's own chain, for local development |
+
+There is no `SB_AZURE_TOKEN_FILE_PATH`. The connector accepts a
+`tokenFilePath`, but on AKS the webhook sets
+`AZURE_FEDERATED_TOKEN_FILE` and the SDK reads it, and the path has
+changed before, so the agent does not offer a second way to set it.
+
+### Configuration
+
+| Env | Meaning |
+|---|---|
+| `SB_AZURE_VAULT_URL` | Required, `https` only. For example `https://example-vault.vault.azure.net/`. |
+| `SB_AZURE_AUTH_METHOD` | One of the four above. Defaults to `workload-identity`. |
+| `SB_AZURE_CLIENT_ID` / `SB_AZURE_TENANT_ID` | Override what the webhook or environment supplies. |
+| `SB_AZURE_LABEL_ALLOWLIST` | Comma-separated tag keys allowed into discovery output. Empty exposes every tag. |
+| `SB_AZURE_INCLUDE_MANAGED` | `true` includes certificate-backed secrets in discovery. Off by default: Key Vault manages those, not an operator. |
+| `SB_AZURE_ALLOW_BINARY` | `true` lets a write base64-wrap a non-UTF-8 value instead of refusing it, declaring the wrap in the content type. Off by default, because every other reader of the vault then sees base64 text rather than the bytes. |
+| `SB_AZURE_TAG_FILTER` | JSON object. Every tag listed has to be present, with the same value, for a secret to survive discovery. |
+
+A job payload may carry `tagFilter` and nothing else, ANDed with
+`SB_AZURE_TAG_FILTER`. `includeManaged` and `allowBinary` both change
+what the agent is willing to do, so both are refused in a payload.
+
 ## What "supported" actually means
 
 A provider ships when **three things** are true:
@@ -246,13 +282,13 @@ Where each provider stands:
 | `aws-sm` | yes | yes | yes, against LocalStack |
 | `gcp-sm` | yes | yes | no |
 | `kubernetes` | yes | yes | no |
-| `azure-kv` | in review | no | no |
+| `azure-kv` | yes | yes | no |
 
-`gcp-sm` and `kubernetes` are at step (2). They are usable and the chart
-configures them, but until someone runs step (3) against a real project
-or cluster, treat them as untested rather than supported. The e2e needs
-credentials for a real instance, which is why it waits on a design
-partner rather than on code.
+`gcp-sm`, `kubernetes` and `azure-kv` are all at step (2). They are
+usable and the chart configures them, but until someone runs step (3)
+against a real project, cluster or vault, treat them as untested rather
+than supported. The e2e needs credentials for a real instance, which is
+why it waits on a design partner rather than on code.
 
 ## Adding a new provider
 
