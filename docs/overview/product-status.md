@@ -65,6 +65,17 @@ Being built now; not yet live or certified. Do not depend on these yet.
   between the control plane and the agent still use X25519; a hybrid version
   is a later phase.
 
+- **GCP Secret Manager and Kubernetes Secret providers**: both connectors
+  are implemented in `core`, the agent's `ResolverByType` registers them, and
+  the agent chart configures them, including the per-namespace Role the
+  Kubernetes provider needs. No live round-trip against a real project or
+  cluster has been run, so they are not certified: see
+  [Providers](../reference/providers.md). Creating a usable `kubernetes`
+  provider connection is still blocked, because the control plane's
+  connection shape asks for a kubeconfig context the in-cluster connector has
+  no notion of
+  ([api#362](https://github.com/secrets-bridge/api/issues/362)).
+
 - **Stateless agent with a customer-owned key** (first-release requirement,
   [skills#116](https://github.com/secrets-bridge/skills/issues/116)): an
   operator runs `secrets-bridge-agent enroll` inside their boundary, which
@@ -179,7 +190,6 @@ Being built now; not yet live or certified. Do not depend on these yet.
 *Listed here because they are **not** live yet. Do not read these as shipped.*
 
 - Azure Key Vault provider
-- GCP Secret Manager provider
 - HashiCorp Vault advanced flows
 - Deeper Kubernetes External Secrets integration
 - Flux integration
