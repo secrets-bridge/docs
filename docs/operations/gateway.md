@@ -366,6 +366,11 @@ and the catalog, and the Argo CD token check and the
 reached at boot, refuses the token, or a privilege check does not pass, the pod
 does not become ready: it exits and restarts (`CrashLoopBackOff`).
 
+A connector with many targets takes longer to turn ready. The self-check asks
+about ten can-i probes per target, four targets at a time, and its own timeout
+grows with the target count up to 2 minutes. Allow for that in the readiness
+probe's failure threshold rather than lowering the probe's timeout.
+
 ```bash
 kubectl -n tenant-a-uat rollout status deploy/secrets-bridge-gateway
 kubectl -n tenant-a-uat exec deploy/secrets-bridge-gateway -- \
@@ -415,6 +420,15 @@ In the console, open the Gateway from **Administration → Gateways**:
    default) and select **Create binding**.
 
 The binding appears under **Bindings**, where **Delete…** removes it.
+
+You can also bind from the project itself, which is usually where you work
+once a connector is approved. Open **Administration → Projects**, select the
+project and go to its **Observation** tab. It lists that project's bindings
+and offers **Bind target**, which shows only the Argo CD applications this
+project can bind and then asks for the environment, the secret and the
+deadline. The tab also names any environment that has bindings while its
+observation source is still off, because those bindings start nothing
+(step 8).
 
 With `curl`, approve the connector using its `id` (a UUID) from the detail call
 above:

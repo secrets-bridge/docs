@@ -91,6 +91,35 @@ credentials
 AWS Tags are surfaced as labels on discovery, same pattern as
 Vault `custom_metadata`.
 
+### Text and binary values
+
+A Secrets Manager secret holds its value in either `SecretString` or
+`SecretBinary`, and most tools only read `SecretString`. The agent writes text
+values, including the JSON bundles it builds for a patch, to `SecretString`,
+and reserves `SecretBinary` for a value whose content type says binary or
+whose bytes are not valid UTF-8.
+
+An existing secret keeps the field its current version already uses, so a write
+through Secrets Bridge never turns a text secret into a binary one. A text
+secret refuses a value that is not valid UTF-8 rather than change its field.
+
+Agents older than 2026-12-06 wrote every value to `SecretBinary`. A secret they
+wrote stays binary, because the rule above preserves the existing field, and
+the AWS console will not display it. Re-write each one once as a string and
+later writes keep it that way:
+
+```bash
+umask 077
+aws secretsmanager get-secret-value --secret-id <name> \
+  --query SecretBinary --output text | base64 -d > ./value.json
+aws secretsmanager put-secret-value --secret-id <name> \
+  --secret-string file://value.json
+shred -u ./value.json
+```
+
+The value itself does not change. External Secrets Operator reads both fields,
+so it is unaffected either way.
+
 ## What "supported" actually means
 
 A provider ships when **three things** are true:
