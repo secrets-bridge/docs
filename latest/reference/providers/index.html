@@ -121,7 +121,7 @@
 
   
   
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Providers supported","description":"Secret providers the Secrets Bridge agent supports: HashiCorp Vault KV v2 and AWS Secrets Manager, with auth and config. Azure and GCP are on the roadmap.","url":"https://secrets-bridge.io/latest/reference/providers/","mainEntityOfPage":"https://secrets-bridge.io/latest/reference/providers/","image":"https://secrets-bridge.io/latest/assets/og-banner.png","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://secrets-bridge.io/#website","name":"Secrets Bridge","url":"https://secrets-bridge.io/"},"author":{"@type":"Organization","name":"Secrets Bridge contributors","url":"https://github.com/secrets-bridge"},"publisher":{"@type":"Organization","@id":"https://secrets-bridge.io/#organization","name":"Secrets Bridge","url":"https://secrets-bridge.io/","logo":{"@type":"ImageObject","url":"https://secrets-bridge.io/latest/assets/apple-touch-icon.png","width":180,"height":180},"sameAs":["https://github.com/secrets-bridge"]},"dateModified":"2026-10-23T15:12:19+03:00"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Secrets Bridge","item":"https://secrets-bridge.io/latest/"},{"@type":"ListItem","position":2,"name":"Reference","item":"https://secrets-bridge.io/latest/reference/"},{"@type":"ListItem","position":3,"name":"Providers supported","item":"https://secrets-bridge.io/latest/reference/providers/"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Providers supported","description":"Secret providers the Secrets Bridge agent supports: HashiCorp Vault KV v2 and AWS Secrets Manager, with auth and config. Azure and GCP are on the roadmap.","url":"https://secrets-bridge.io/latest/reference/providers/","mainEntityOfPage":"https://secrets-bridge.io/latest/reference/providers/","image":"https://secrets-bridge.io/latest/assets/og-banner.png","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://secrets-bridge.io/#website","name":"Secrets Bridge","url":"https://secrets-bridge.io/"},"author":{"@type":"Organization","name":"Secrets Bridge contributors","url":"https://github.com/secrets-bridge"},"publisher":{"@type":"Organization","@id":"https://secrets-bridge.io/#organization","name":"Secrets Bridge","url":"https://secrets-bridge.io/","logo":{"@type":"ImageObject","url":"https://secrets-bridge.io/latest/assets/apple-touch-icon.png","width":180,"height":180},"sameAs":["https://github.com/secrets-bridge"]},"dateModified":"2026-12-16T20:29:40+03:00"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Secrets Bridge","item":"https://secrets-bridge.io/latest/"},{"@type":"ListItem","position":2,"name":"Reference","item":"https://secrets-bridge.io/latest/reference/"},{"@type":"ListItem","position":3,"name":"Providers supported","item":"https://secrets-bridge.io/latest/reference/providers/"}]}]}</script>
   
 
   </head>
@@ -2089,6 +2089,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#text-and-binary-values" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Text and binary values
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2309,6 +2320,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#text-and-binary-values" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Text and binary values
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2507,6 +2529,28 @@ the request's <code>target_provider_config</code> (table-driven check):</p>
 <h3 id="tag-preservation_1">Tag preservation<a class="headerlink" href="#tag-preservation_1" title="Permanent link">&para;</a></h3>
 <p>AWS Tags are surfaced as labels on discovery, same pattern as
 Vault <code>custom_metadata</code>.</p>
+<h3 id="text-and-binary-values">Text and binary values<a class="headerlink" href="#text-and-binary-values" title="Permanent link">&para;</a></h3>
+<p>A Secrets Manager secret holds its value in either <code>SecretString</code> or
+<code>SecretBinary</code>, and most tools only read <code>SecretString</code>. The agent writes text
+values, including the JSON bundles it builds for a patch, to <code>SecretString</code>,
+and reserves <code>SecretBinary</code> for a value whose content type says binary or
+whose bytes are not valid UTF-8.</p>
+<p>An existing secret keeps the field its current version already uses, so a write
+through Secrets Bridge never turns a text secret into a binary one. A text
+secret refuses a value that is not valid UTF-8 rather than change its field.</p>
+<p>Agents older than 2026-12-06 wrote every value to <code>SecretBinary</code>. A secret they
+wrote stays binary, because the rule above preserves the existing field, and
+the AWS console will not display it. Re-write each one once as a string and
+later writes keep it that way:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nb">umask</span><span class="w"> </span><span class="m">077</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>aws<span class="w"> </span>secretsmanager<span class="w"> </span>get-secret-value<span class="w"> </span>--secret-id<span class="w"> </span>&lt;name&gt;<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">  </span>--query<span class="w"> </span>SecretBinary<span class="w"> </span>--output<span class="w"> </span>text<span class="w"> </span><span class="p">|</span><span class="w"> </span>base64<span class="w"> </span>-d<span class="w"> </span>&gt;<span class="w"> </span>./value.json
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>aws<span class="w"> </span>secretsmanager<span class="w"> </span>put-secret-value<span class="w"> </span>--secret-id<span class="w"> </span>&lt;name&gt;<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">  </span>--secret-string<span class="w"> </span>file://value.json
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>shred<span class="w"> </span>-u<span class="w"> </span>./value.json
+</span></code></pre></div>
+<p>The value itself does not change. External Secrets Operator reads both fields,
+so it is unaffected either way.</p>
 <h2 id="what-supported-actually-means">What "supported" actually means<a class="headerlink" href="#what-supported-actually-means" title="Permanent link">&para;</a></h2>
 <p>A provider ships when <strong>three things</strong> are true:</p>
 <ol>

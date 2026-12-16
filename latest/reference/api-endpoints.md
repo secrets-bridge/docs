@@ -245,7 +245,12 @@ Audit actions, all with ids, enums and counts only: `gateway.create`,
 binding delete or re-confirm is also audited under its action
 (`gateway.connector.approved`, `gateway.binding.create`,
 `gateway.binding.delete`, `gateway.target.identity_confirmed`) with status
-`denied`, an `error_kind` and the UUID path ids only.
+`denied`, an `error_kind` and the UUID path ids only. Those denied rows are
+folded: repeats from the same caller, action and error kind inside 60 seconds
+become one row, which carries `rollup_window_seconds`, and the next row for
+that combination carries `suppressed_count` for the ones it stands for. A
+dashboard that counts refusals has to add `suppressed_count`, not count rows.
+When Redis is unavailable every refusal is written.
 
 Observation audit actions: `observation.task.created`,
 `observation.task.claimed`, `observation.task.released`,

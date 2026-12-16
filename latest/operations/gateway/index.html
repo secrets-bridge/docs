@@ -121,7 +121,7 @@
 
   
   
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Install and enroll a Gateway - Secrets Bridge","description":"Install a Release 1 Gateway: the minimal Argo CD policy, enrollment, the Helm chart, the can-i privilege checks, Application identity and bindings.","url":"https://secrets-bridge.io/latest/operations/gateway/","mainEntityOfPage":"https://secrets-bridge.io/latest/operations/gateway/","image":"https://secrets-bridge.io/latest/assets/og-banner.png","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://secrets-bridge.io/#website","name":"Secrets Bridge","url":"https://secrets-bridge.io/"},"author":{"@type":"Organization","name":"Secrets Bridge contributors","url":"https://github.com/secrets-bridge"},"publisher":{"@type":"Organization","@id":"https://secrets-bridge.io/#organization","name":"Secrets Bridge","url":"https://secrets-bridge.io/","logo":{"@type":"ImageObject","url":"https://secrets-bridge.io/latest/assets/apple-touch-icon.png","width":180,"height":180},"sameAs":["https://github.com/secrets-bridge"]},"dateModified":"2026-11-13T16:55:28+03:00"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Secrets Bridge","item":"https://secrets-bridge.io/latest/"},{"@type":"ListItem","position":2,"name":"Operations","item":"https://secrets-bridge.io/latest/operations/"},{"@type":"ListItem","position":3,"name":"Gateway","item":"https://secrets-bridge.io/latest/operations/gateway/"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Install and enroll a Gateway - Secrets Bridge","description":"Install a Release 1 Gateway: the minimal Argo CD policy, enrollment, the Helm chart, the can-i privilege checks, Application identity and bindings.","url":"https://secrets-bridge.io/latest/operations/gateway/","mainEntityOfPage":"https://secrets-bridge.io/latest/operations/gateway/","image":"https://secrets-bridge.io/latest/assets/og-banner.png","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://secrets-bridge.io/#website","name":"Secrets Bridge","url":"https://secrets-bridge.io/"},"author":{"@type":"Organization","name":"Secrets Bridge contributors","url":"https://github.com/secrets-bridge"},"publisher":{"@type":"Organization","@id":"https://secrets-bridge.io/#organization","name":"Secrets Bridge","url":"https://secrets-bridge.io/","logo":{"@type":"ImageObject","url":"https://secrets-bridge.io/latest/assets/apple-touch-icon.png","width":180,"height":180},"sameAs":["https://github.com/secrets-bridge"]},"dateModified":"2026-12-16T20:29:40+03:00"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Secrets Bridge","item":"https://secrets-bridge.io/latest/"},{"@type":"ListItem","position":2,"name":"Operations","item":"https://secrets-bridge.io/latest/operations/"},{"@type":"ListItem","position":3,"name":"Gateway","item":"https://secrets-bridge.io/latest/operations/gateway/"}]}]}</script>
   
 
   </head>
@@ -2968,6 +2968,10 @@ and the catalog, and the Argo CD token check and the
 <a href="#argo-cd-privilege-checks">privilege checks</a> have passed. If Argo CD cannot be
 reached at boot, refuses the token, or a privilege check does not pass, the pod
 does not become ready: it exits and restarts (<code>CrashLoopBackOff</code>).</p>
+<p>A connector with many targets takes longer to turn ready. The self-check asks
+about ten can-i probes per target, four targets at a time, and its own timeout
+grows with the target count up to 2 minutes. Allow for that in the readiness
+probe's failure threshold rather than lowering the probe's timeout.</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>kubectl<span class="w"> </span>-n<span class="w"> </span>tenant-a-uat<span class="w"> </span>rollout<span class="w"> </span>status<span class="w"> </span>deploy/secrets-bridge-gateway
 </span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>kubectl<span class="w"> </span>-n<span class="w"> </span>tenant-a-uat<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>deploy/secrets-bridge-gateway<span class="w"> </span>--<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="w">  </span>/usr/local/bin/gateway<span class="w"> </span>healthcheck
@@ -3007,6 +3011,14 @@ it and binds a target.</p>
    default) and select <strong>Create binding</strong>.</li>
 </ol>
 <p>The binding appears under <strong>Bindings</strong>, where <strong>Delete…</strong> removes it.</p>
+<p>You can also bind from the project itself, which is usually where you work
+once a connector is approved. Open <strong>Administration → Projects</strong>, select the
+project and go to its <strong>Observation</strong> tab. It lists that project's bindings
+and offers <strong>Bind target</strong>, which shows only the Argo CD applications this
+project can bind and then asks for the environment, the secret and the
+deadline. The tab also names any environment that has bindings while its
+observation source is still off, because those bindings start nothing
+(step 8).</p>
 <p>With <code>curl</code>, approve the connector using its <code>id</code> (a UUID) from the detail call
 above:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="nv">CONNECTOR_ID</span><span class="o">=</span><span class="k">$(</span>curl<span class="w"> </span>-fsS<span class="w"> </span>-b<span class="w"> </span><span class="s2">"</span><span class="nv">$JAR</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$CP</span><span class="s2">/api/v1/admin/gateways/</span><span class="nv">$GW_ID</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
