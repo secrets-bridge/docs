@@ -56,6 +56,14 @@ flowchart LR
     Gateway -->|"GET only"| ArgoCD
 ```
 
+## Follow a request
+
+Values stay in your provider until an approved request needs them. Then
+they travel once, sealed, and only to the person who asked. Pick a step to
+follow it.
+
+--8<-- "includes/flow.html"
+
 ## Trust boundaries: what holds what
 
 | Component | What it holds | What it must never hold |

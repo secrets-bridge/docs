@@ -1,7 +1,7 @@
-"""Generate includes/flow.html, the home page's 'follow a request' diagram.
+"""Generate includes/flow.html, the 'follow a request' diagram.
 
 Run: python3 scripts/gen_flow.py
-The home page pulls the output in with a snippet (--8<--). Colours come
+The Architecture page pulls the output in with a snippet (--8<--). Colours come
 from CSS (brand.css / landing.css), so this file only holds geometry and words.
 """
 import html
