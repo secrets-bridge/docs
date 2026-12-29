@@ -20,7 +20,6 @@
   align-items: center;
   height: 1.2rem;
   padding: 0 0.4rem;
-  margin-bottom: 1.1rem;
   border: 1px dashed var(--sb-edge);
   border-radius: 6px;
   font-size: 0.625rem;
@@ -33,14 +32,18 @@
 .sb-hero {
   padding: 3.6rem 0 4rem;
   border-bottom: 1px solid var(--sb-border);
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
-  gap: 2.8rem;
-  align-items: center;
+}
+
+.md-typeset .sb-eyebrow {
+  margin: 0 0 1rem;
+}
+
+.md-typeset .sb-hero .sb-display {
+  text-wrap: balance;
 }
 
 /* What we keep, and what we never keep: the brand voice's first rule,
-   stated next to the headline. */
+   next to "Keep your secret manager". */
 .md-typeset .sb-keep {
   border: 1px solid var(--sb-border);
   border-radius: 12px;
@@ -146,6 +149,15 @@
 
 .md-typeset .sb-actions .md-button {
   margin: 0;
+}
+
+/* Markdown wraps the buttons in a <p>; let them be the flex items. */
+.md-typeset .sb-actions > p {
+  display: contents;
+}
+
+.md-typeset .sb-section .sb-split .sb-lede {
+  margin-bottom: 1rem;
 }
 
 .md-typeset .sb-textlink {
@@ -563,6 +575,13 @@
   background: var(--sb-surface);
 }
 
+/* A card title is not a section to link to; its hidden ¶ would only
+   wrap onto a line of its own. */
+.md-typeset .sb-card .headerlink,
+.md-typeset ol.sb-steps .headerlink {
+  display: none;
+}
+
 .md-typeset .sb-card h3 {
   margin: 0;
   font-size: 0.825rem;
@@ -763,12 +782,37 @@
   margin-bottom: 1.2rem;
 }
 
+/* How it works: three steps stay in one row down to phone width */
+.md-typeset ol.sb-steps--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.md-typeset .sb-after {
+  margin-top: 1rem;
+}
+
+/* Project status: a row of plain links */
+.md-typeset ul.sb-links {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.6rem;
+  margin: 0;
+  padding: 0;
+}
+
+.md-typeset ul.sb-links > li {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
 /* ---- Small screens -------------------------------------------------- */
 
 @media screen and (max-width: 76.1875em) {
-  .sb-hero {
+  .sb-split {
     grid-template-columns: minmax(0, 1fr);
-    gap: 1.8rem;
+    gap: 1.6rem;
   }
   .md-typeset .sb-keep {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -792,6 +836,13 @@
   .md-typeset ol.sb-steps > li:nth-child(n + 3) {
     border-top: 1px solid var(--sb-rule);
   }
+  .md-typeset ol.sb-steps--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .md-typeset ol.sb-steps--3 > li:nth-child(3) {
+    border-left: 1px solid var(--sb-rule);
+    border-top: 0;
+  }
 }
 
 @media screen and (max-width: 44.9375em) {
@@ -814,14 +865,32 @@
     border-left: 0;
     border-top: 1px solid var(--sb-rule);
   }
+  /* The first screen: tag, headline, two sentences and both buttons
+     fit at 360 px wide, so no top gap beyond the header's. */
+  .md-main__inner:has(.sb-home) {
+    margin-top: 0.4rem;
+  }
   .sb-hero {
-    padding-top: 1.2rem;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1.6rem;
+    padding: 0.8rem 0 2rem;
+  }
+  .md-typeset .sb-eyebrow {
+    margin-bottom: 0.7rem;
   }
   .md-typeset .sb-display {
     font-size: 2.1rem; /* the page-title size on phones */
     line-height: 1.05;
+    margin-bottom: 0.8rem;
+  }
+  .md-typeset .sb-hero .sb-lede {
+    margin-bottom: 1.1rem;
+  }
+  .sb-actions {
+    flex-direction: column;
+    align-items: stretch;
+    margin-bottom: 0.9rem;
+  }
+  .md-typeset .sb-actions .md-button {
+    text-align: center;
   }
   .md-typeset .sb-section-title {
     font-size: 1.5rem;
@@ -829,11 +898,13 @@
   .sb-section {
     padding: 2.8rem 0;
   }
-  .md-typeset ol.sb-steps {
+  .md-typeset ol.sb-steps,
+  .md-typeset ol.sb-steps--3 {
     grid-template-columns: minmax(0, 1fr);
-    gap: 1rem;
+    gap: 0;
   }
-  .md-typeset ol.sb-steps > li {
+  .md-typeset ol.sb-steps > li,
+  .md-typeset ol.sb-steps--3 > li:nth-child(3) {
     border-left: 0;
     border-top: 1px solid var(--sb-rule);
   }
